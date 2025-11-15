@@ -7,6 +7,7 @@ const activeProps = {
 const menus = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/posts', label: 'Posts' },
 ]
 
 export default function Header() {
