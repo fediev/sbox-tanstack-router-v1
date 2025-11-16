@@ -19,6 +19,7 @@ const menus: Menu[] = [
   { to: '/books/1', label: 'Book-1', params: { bookId: '1' } },
   { to: '/settings', label: 'Settings' },
   { to: '/config', label: 'Config' },
+  { to: '/mypage', label: 'My Page' },
 ]
 
 export default function Header() {

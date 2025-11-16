@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ConfigRouteRouteImport } from './routes/config/route'
+import { Route as AuthedRouteRouteImport } from './routes/_authed/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
@@ -20,6 +21,8 @@ import { Route as SettingsProfileRouteImport } from './routes/settings.profile'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
 import { Route as ConfigManageRouteImport } from './routes/config/manage'
 import { Route as BooksChar123BookIdChar125RouteImport } from './routes/books.{-$bookId}'
+import { Route as AuthedMypageRouteImport } from './routes/_authed/mypage'
+import { Route as AuthedLogoutRouteImport } from './routes/_authed/logout'
 
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
@@ -34,6 +37,10 @@ const AboutRoute = AboutRouteImport.update({
 const ConfigRouteRoute = ConfigRouteRouteImport.update({
   id: '/config',
   path: '/config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedRouteRoute = AuthedRouteRouteImport.update({
+  id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -77,12 +84,24 @@ const BooksChar123BookIdChar125Route =
     path: '/books/{-$bookId}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthedMypageRoute = AuthedMypageRouteImport.update({
+  id: '/mypage',
+  path: '/mypage',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedLogoutRoute = AuthedLogoutRouteImport.update({
+  id: '/logout',
+  path: '/logout',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/config': typeof ConfigRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/settings': typeof SettingsRouteWithChildren
+  '/logout': typeof AuthedLogoutRoute
+  '/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
   '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
@@ -94,6 +113,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/logout': typeof AuthedLogoutRoute
+  '/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
   '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
@@ -105,9 +126,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authed': typeof AuthedRouteRouteWithChildren
   '/config': typeof ConfigRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/settings': typeof SettingsRouteWithChildren
+  '/_authed/logout': typeof AuthedLogoutRoute
+  '/_authed/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
   '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
@@ -123,6 +147,8 @@ export interface FileRouteTypes {
     | '/config'
     | '/about'
     | '/settings'
+    | '/logout'
+    | '/mypage'
     | '/books/{-$bookId}'
     | '/config/manage'
     | '/posts/$postId'
@@ -134,6 +160,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/logout'
+    | '/mypage'
     | '/books/{-$bookId}'
     | '/config/manage'
     | '/posts/$postId'
@@ -144,9 +172,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authed'
     | '/config'
     | '/about'
     | '/settings'
+    | '/_authed/logout'
+    | '/_authed/mypage'
     | '/books/{-$bookId}'
     | '/config/manage'
     | '/posts/$postId'
@@ -158,6 +189,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthedRouteRoute: typeof AuthedRouteRouteWithChildren
   ConfigRouteRoute: typeof ConfigRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   SettingsRoute: typeof SettingsRouteWithChildren
@@ -187,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/config'
       fullPath: '/config'
       preLoaderRoute: typeof ConfigRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed': {
+      id: '/_authed'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -245,8 +284,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksChar123BookIdChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authed/mypage': {
+      id: '/_authed/mypage'
+      path: '/mypage'
+      fullPath: '/mypage'
+      preLoaderRoute: typeof AuthedMypageRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/logout': {
+      id: '/_authed/logout'
+      path: '/logout'
+      fullPath: '/logout'
+      preLoaderRoute: typeof AuthedLogoutRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
   }
 }
+
+interface AuthedRouteRouteChildren {
+  AuthedLogoutRoute: typeof AuthedLogoutRoute
+  AuthedMypageRoute: typeof AuthedMypageRoute
+}
+
+const AuthedRouteRouteChildren: AuthedRouteRouteChildren = {
+  AuthedLogoutRoute: AuthedLogoutRoute,
+  AuthedMypageRoute: AuthedMypageRoute,
+}
+
+const AuthedRouteRouteWithChildren = AuthedRouteRoute._addFileChildren(
+  AuthedRouteRouteChildren,
+)
 
 interface ConfigRouteRouteChildren {
   ConfigManageRoute: typeof ConfigManageRoute
@@ -278,6 +345,7 @@ const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthedRouteRoute: AuthedRouteRouteWithChildren,
   ConfigRouteRoute: ConfigRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   SettingsRoute: SettingsRouteWithChildren,
