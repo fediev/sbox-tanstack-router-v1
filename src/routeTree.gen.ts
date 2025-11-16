@@ -17,11 +17,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as ConfigIndexRouteImport } from './routes/config/index'
-import { Route as SettingsDashboardRouteImport } from './routes/settings_.dashboard'
 import { Route as SettingsProfileRouteImport } from './routes/settings.profile'
+import { Route as SettingsDashboardRouteImport } from './routes/settings_.dashboard'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
-import { Route as ConfigDashboardRouteImport } from './routes/config_/dashboard'
 import { Route as ConfigManageRouteImport } from './routes/config/manage'
+import { Route as ConfigDashboardRouteImport } from './routes/config_/dashboard'
 import { Route as BooksChar123BookIdChar125RouteImport } from './routes/books.{-$bookId}'
 import { Route as AuthedMypageRouteImport } from './routes/_authed/mypage'
 import { Route as AuthedLogoutRouteImport } from './routes/_authed/logout'
@@ -65,30 +65,30 @@ const ConfigIndexRoute = ConfigIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ConfigRouteRoute,
 } as any)
-const SettingsDashboardRoute = SettingsDashboardRouteImport.update({
-  id: '/settings_/dashboard',
-  path: '/settings/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SettingsProfileRoute = SettingsProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => SettingsRoute,
+} as any)
+const SettingsDashboardRoute = SettingsDashboardRouteImport.update({
+  id: '/settings/dashboard',
+  path: '/settings/dashboard',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PostsPostIdRoute = PostsPostIdRouteImport.update({
   id: '/posts/$postId',
   path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ConfigDashboardRoute = ConfigDashboardRouteImport.update({
-  id: '/config_/dashboard',
-  path: '/config/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ConfigManageRoute = ConfigManageRouteImport.update({
   id: '/manage',
   path: '/manage',
   getParentRoute: () => ConfigRouteRoute,
+} as any)
+const ConfigDashboardRoute = ConfigDashboardRouteImport.update({
+  id: '/config/dashboard',
+  path: '/config/dashboard',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BooksChar123BookIdChar125Route =
   BooksChar123BookIdChar125RouteImport.update({
@@ -115,11 +115,11 @@ export interface FileRoutesByFullPath {
   '/logout': typeof AuthedLogoutRoute
   '/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
-  '/config/manage': typeof ConfigManageRoute
   '/config/dashboard': typeof ConfigDashboardRoute
+  '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
-  '/settings/profile': typeof SettingsProfileRoute
   '/settings/dashboard': typeof SettingsDashboardRoute
+  '/settings/profile': typeof SettingsProfileRoute
   '/config/': typeof ConfigIndexRoute
   '/posts': typeof PostsIndexRoute
   '/settings/': typeof SettingsIndexRoute
@@ -130,11 +130,11 @@ export interface FileRoutesByTo {
   '/logout': typeof AuthedLogoutRoute
   '/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
-  '/config/manage': typeof ConfigManageRoute
   '/config/dashboard': typeof ConfigDashboardRoute
+  '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
-  '/settings/profile': typeof SettingsProfileRoute
   '/settings/dashboard': typeof SettingsDashboardRoute
+  '/settings/profile': typeof SettingsProfileRoute
   '/config': typeof ConfigIndexRoute
   '/posts': typeof PostsIndexRoute
   '/settings': typeof SettingsIndexRoute
@@ -149,11 +149,11 @@ export interface FileRoutesById {
   '/_authed/logout': typeof AuthedLogoutRoute
   '/_authed/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
+  '/config/dashboard': typeof ConfigDashboardRoute
   '/config/manage': typeof ConfigManageRoute
-  '/config_/dashboard': typeof ConfigDashboardRoute
   '/posts/$postId': typeof PostsPostIdRoute
+  '/settings/dashboard': typeof SettingsDashboardRoute
   '/settings/profile': typeof SettingsProfileRoute
-  '/settings_/dashboard': typeof SettingsDashboardRoute
   '/config/': typeof ConfigIndexRoute
   '/posts/': typeof PostsIndexRoute
   '/settings/': typeof SettingsIndexRoute
@@ -168,11 +168,11 @@ export interface FileRouteTypes {
     | '/logout'
     | '/mypage'
     | '/books/{-$bookId}'
-    | '/config/manage'
     | '/config/dashboard'
+    | '/config/manage'
     | '/posts/$postId'
-    | '/settings/profile'
     | '/settings/dashboard'
+    | '/settings/profile'
     | '/config/'
     | '/posts'
     | '/settings/'
@@ -183,11 +183,11 @@ export interface FileRouteTypes {
     | '/logout'
     | '/mypage'
     | '/books/{-$bookId}'
-    | '/config/manage'
     | '/config/dashboard'
+    | '/config/manage'
     | '/posts/$postId'
-    | '/settings/profile'
     | '/settings/dashboard'
+    | '/settings/profile'
     | '/config'
     | '/posts'
     | '/settings'
@@ -201,11 +201,11 @@ export interface FileRouteTypes {
     | '/_authed/logout'
     | '/_authed/mypage'
     | '/books/{-$bookId}'
+    | '/config/dashboard'
     | '/config/manage'
-    | '/config_/dashboard'
     | '/posts/$postId'
+    | '/settings/dashboard'
     | '/settings/profile'
-    | '/settings_/dashboard'
     | '/config/'
     | '/posts/'
     | '/settings/'
@@ -282,19 +282,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfigIndexRouteImport
       parentRoute: typeof ConfigRouteRoute
     }
-    '/settings_/dashboard': {
-      id: '/settings_/dashboard'
-      path: '/settings/dashboard'
-      fullPath: '/settings/dashboard'
-      preLoaderRoute: typeof SettingsDashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/settings/profile': {
       id: '/settings/profile'
       path: '/profile'
       fullPath: '/settings/profile'
       preLoaderRoute: typeof SettingsProfileRouteImport
       parentRoute: typeof SettingsRoute
+    }
+    '/settings/dashboard': {
+      id: '/settings/dashboard'
+      path: '/settings/dashboard'
+      fullPath: '/settings/dashboard'
+      preLoaderRoute: typeof SettingsDashboardRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/posts/$postId': {
       id: '/posts/$postId'
@@ -303,19 +303,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/config_/dashboard': {
-      id: '/config_/dashboard'
-      path: '/config/dashboard'
-      fullPath: '/config/dashboard'
-      preLoaderRoute: typeof ConfigDashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/config/manage': {
       id: '/config/manage'
       path: '/manage'
       fullPath: '/config/manage'
       preLoaderRoute: typeof ConfigManageRouteImport
       parentRoute: typeof ConfigRouteRoute
+    }
+    '/config/dashboard': {
+      id: '/config/dashboard'
+      path: '/config/dashboard'
+      fullPath: '/config/dashboard'
+      preLoaderRoute: typeof ConfigDashboardRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/books/{-$bookId}': {
       id: '/books/{-$bookId}'
