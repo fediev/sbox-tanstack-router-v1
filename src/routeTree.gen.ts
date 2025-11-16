@@ -17,8 +17,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as ConfigIndexRouteImport } from './routes/config/index'
+import { Route as SettingsDashboardRouteImport } from './routes/settings_.dashboard'
 import { Route as SettingsProfileRouteImport } from './routes/settings.profile'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
+import { Route as ConfigDashboardRouteImport } from './routes/config_/dashboard'
 import { Route as ConfigManageRouteImport } from './routes/config/manage'
 import { Route as BooksChar123BookIdChar125RouteImport } from './routes/books.{-$bookId}'
 import { Route as AuthedMypageRouteImport } from './routes/_authed/mypage'
@@ -63,6 +65,11 @@ const ConfigIndexRoute = ConfigIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ConfigRouteRoute,
 } as any)
+const SettingsDashboardRoute = SettingsDashboardRouteImport.update({
+  id: '/settings_/dashboard',
+  path: '/settings/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsProfileRoute = SettingsProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -71,6 +78,11 @@ const SettingsProfileRoute = SettingsProfileRouteImport.update({
 const PostsPostIdRoute = PostsPostIdRouteImport.update({
   id: '/posts/$postId',
   path: '/posts/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfigDashboardRoute = ConfigDashboardRouteImport.update({
+  id: '/config_/dashboard',
+  path: '/config/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfigManageRoute = ConfigManageRouteImport.update({
@@ -104,8 +116,10 @@ export interface FileRoutesByFullPath {
   '/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
   '/config/manage': typeof ConfigManageRoute
+  '/config/dashboard': typeof ConfigDashboardRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/profile': typeof SettingsProfileRoute
+  '/settings/dashboard': typeof SettingsDashboardRoute
   '/config/': typeof ConfigIndexRoute
   '/posts': typeof PostsIndexRoute
   '/settings/': typeof SettingsIndexRoute
@@ -117,8 +131,10 @@ export interface FileRoutesByTo {
   '/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
   '/config/manage': typeof ConfigManageRoute
+  '/config/dashboard': typeof ConfigDashboardRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/profile': typeof SettingsProfileRoute
+  '/settings/dashboard': typeof SettingsDashboardRoute
   '/config': typeof ConfigIndexRoute
   '/posts': typeof PostsIndexRoute
   '/settings': typeof SettingsIndexRoute
@@ -134,8 +150,10 @@ export interface FileRoutesById {
   '/_authed/mypage': typeof AuthedMypageRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
   '/config/manage': typeof ConfigManageRoute
+  '/config_/dashboard': typeof ConfigDashboardRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/profile': typeof SettingsProfileRoute
+  '/settings_/dashboard': typeof SettingsDashboardRoute
   '/config/': typeof ConfigIndexRoute
   '/posts/': typeof PostsIndexRoute
   '/settings/': typeof SettingsIndexRoute
@@ -151,8 +169,10 @@ export interface FileRouteTypes {
     | '/mypage'
     | '/books/{-$bookId}'
     | '/config/manage'
+    | '/config/dashboard'
     | '/posts/$postId'
     | '/settings/profile'
+    | '/settings/dashboard'
     | '/config/'
     | '/posts'
     | '/settings/'
@@ -164,8 +184,10 @@ export interface FileRouteTypes {
     | '/mypage'
     | '/books/{-$bookId}'
     | '/config/manage'
+    | '/config/dashboard'
     | '/posts/$postId'
     | '/settings/profile'
+    | '/settings/dashboard'
     | '/config'
     | '/posts'
     | '/settings'
@@ -180,8 +202,10 @@ export interface FileRouteTypes {
     | '/_authed/mypage'
     | '/books/{-$bookId}'
     | '/config/manage'
+    | '/config_/dashboard'
     | '/posts/$postId'
     | '/settings/profile'
+    | '/settings_/dashboard'
     | '/config/'
     | '/posts/'
     | '/settings/'
@@ -194,7 +218,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   SettingsRoute: typeof SettingsRouteWithChildren
   BooksChar123BookIdChar125Route: typeof BooksChar123BookIdChar125Route
+  ConfigDashboardRoute: typeof ConfigDashboardRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
+  SettingsDashboardRoute: typeof SettingsDashboardRoute
   PostsIndexRoute: typeof PostsIndexRoute
 }
 
@@ -256,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfigIndexRouteImport
       parentRoute: typeof ConfigRouteRoute
     }
+    '/settings_/dashboard': {
+      id: '/settings_/dashboard'
+      path: '/settings/dashboard'
+      fullPath: '/settings/dashboard'
+      preLoaderRoute: typeof SettingsDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings/profile': {
       id: '/settings/profile'
       path: '/profile'
@@ -268,6 +301,13 @@ declare module '@tanstack/react-router' {
       path: '/posts/$postId'
       fullPath: '/posts/$postId'
       preLoaderRoute: typeof PostsPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/config_/dashboard': {
+      id: '/config_/dashboard'
+      path: '/config/dashboard'
+      fullPath: '/config/dashboard'
+      preLoaderRoute: typeof ConfigDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/config/manage': {
@@ -350,7 +390,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   SettingsRoute: SettingsRouteWithChildren,
   BooksChar123BookIdChar125Route: BooksChar123BookIdChar125Route,
+  ConfigDashboardRoute: ConfigDashboardRoute,
   PostsPostIdRoute: PostsPostIdRoute,
+  SettingsDashboardRoute: SettingsDashboardRoute,
   PostsIndexRoute: PostsIndexRoute,
 }
 export const routeTree = rootRouteImport

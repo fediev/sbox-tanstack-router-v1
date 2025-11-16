@@ -20,6 +20,9 @@ function ConfigLayoutComponent() {
         <Link to="/config/manage" {...linkProps}>
           Config manage
         </Link>
+        <Link to="/config/dashboard" {...linkProps}>
+          Config dashboard
+        </Link>
       </div>
       <div className="grow bg-yellow-200">
         <Outlet />

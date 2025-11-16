@@ -19,6 +19,9 @@ function SettingsLayoutComponent() {
         <Link to="/settings/profile" {...linkProps}>
           Settings profile
         </Link>
+        <Link to="/settings/dashboard" {...linkProps}>
+          Settings dashboard
+        </Link>
       </div>
       <div className="grow bg-green-200">
         <Outlet />
