@@ -17,6 +17,7 @@ const menus: Menu[] = [
   { to: '/posts', label: 'Posts' },
   { to: '/books', label: 'Books', activeOptions: { exact: true } },
   { to: '/books/1', label: 'Book-1', params: { bookId: '1' } },
+  { to: '/settings', label: 'Settings' },
 ]
 
 export default function Header() {
