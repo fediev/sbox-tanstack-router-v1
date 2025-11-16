@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ConfigRouteRouteImport } from './routes/config/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
+import { Route as ConfigIndexRouteImport } from './routes/config/index'
 import { Route as SettingsProfileRouteImport } from './routes/settings.profile'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
+import { Route as ConfigManageRouteImport } from './routes/config/manage'
 import { Route as BooksChar123BookIdChar125RouteImport } from './routes/books.{-$bookId}'
 
 const SettingsRoute = SettingsRouteImport.update({
@@ -26,6 +29,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfigRouteRoute = ConfigRouteRouteImport.update({
+  id: '/config',
+  path: '/config',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +51,11 @@ const PostsIndexRoute = PostsIndexRouteImport.update({
   path: '/posts/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfigIndexRoute = ConfigIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ConfigRouteRoute,
+} as any)
 const SettingsProfileRoute = SettingsProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -53,6 +66,11 @@ const PostsPostIdRoute = PostsPostIdRouteImport.update({
   path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfigManageRoute = ConfigManageRouteImport.update({
+  id: '/manage',
+  path: '/manage',
+  getParentRoute: () => ConfigRouteRoute,
+} as any)
 const BooksChar123BookIdChar125Route =
   BooksChar123BookIdChar125RouteImport.update({
     id: '/books/{-$bookId}',
@@ -62,11 +80,14 @@ const BooksChar123BookIdChar125Route =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/config': typeof ConfigRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/settings': typeof SettingsRouteWithChildren
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
+  '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/profile': typeof SettingsProfileRoute
+  '/config/': typeof ConfigIndexRoute
   '/posts': typeof PostsIndexRoute
   '/settings/': typeof SettingsIndexRoute
 }
@@ -74,19 +95,24 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
+  '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/profile': typeof SettingsProfileRoute
+  '/config': typeof ConfigIndexRoute
   '/posts': typeof PostsIndexRoute
   '/settings': typeof SettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/config': typeof ConfigRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/settings': typeof SettingsRouteWithChildren
   '/books/{-$bookId}': typeof BooksChar123BookIdChar125Route
+  '/config/manage': typeof ConfigManageRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/profile': typeof SettingsProfileRoute
+  '/config/': typeof ConfigIndexRoute
   '/posts/': typeof PostsIndexRoute
   '/settings/': typeof SettingsIndexRoute
 }
@@ -94,11 +120,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/config'
     | '/about'
     | '/settings'
     | '/books/{-$bookId}'
+    | '/config/manage'
     | '/posts/$postId'
     | '/settings/profile'
+    | '/config/'
     | '/posts'
     | '/settings/'
   fileRoutesByTo: FileRoutesByTo
@@ -106,24 +135,30 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/books/{-$bookId}'
+    | '/config/manage'
     | '/posts/$postId'
     | '/settings/profile'
+    | '/config'
     | '/posts'
     | '/settings'
   id:
     | '__root__'
     | '/'
+    | '/config'
     | '/about'
     | '/settings'
     | '/books/{-$bookId}'
+    | '/config/manage'
     | '/posts/$postId'
     | '/settings/profile'
+    | '/config/'
     | '/posts/'
     | '/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfigRouteRoute: typeof ConfigRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   SettingsRoute: typeof SettingsRouteWithChildren
   BooksChar123BookIdChar125Route: typeof BooksChar123BookIdChar125Route
@@ -147,6 +182,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/config': {
+      id: '/config'
+      path: '/config'
+      fullPath: '/config'
+      preLoaderRoute: typeof ConfigRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -168,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/config/': {
+      id: '/config/'
+      path: '/'
+      fullPath: '/config/'
+      preLoaderRoute: typeof ConfigIndexRouteImport
+      parentRoute: typeof ConfigRouteRoute
+    }
     '/settings/profile': {
       id: '/settings/profile'
       path: '/profile'
@@ -182,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/config/manage': {
+      id: '/config/manage'
+      path: '/manage'
+      fullPath: '/config/manage'
+      preLoaderRoute: typeof ConfigManageRouteImport
+      parentRoute: typeof ConfigRouteRoute
+    }
     '/books/{-$bookId}': {
       id: '/books/{-$bookId}'
       path: '/books/{-$bookId}'
@@ -191,6 +247,20 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ConfigRouteRouteChildren {
+  ConfigManageRoute: typeof ConfigManageRoute
+  ConfigIndexRoute: typeof ConfigIndexRoute
+}
+
+const ConfigRouteRouteChildren: ConfigRouteRouteChildren = {
+  ConfigManageRoute: ConfigManageRoute,
+  ConfigIndexRoute: ConfigIndexRoute,
+}
+
+const ConfigRouteRouteWithChildren = ConfigRouteRoute._addFileChildren(
+  ConfigRouteRouteChildren,
+)
 
 interface SettingsRouteChildren {
   SettingsProfileRoute: typeof SettingsProfileRoute
@@ -208,6 +278,7 @@ const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfigRouteRoute: ConfigRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   SettingsRoute: SettingsRouteWithChildren,
   BooksChar123BookIdChar125Route: BooksChar123BookIdChar125Route,
